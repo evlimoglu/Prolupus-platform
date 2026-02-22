@@ -1,81 +1,83 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo/metadata";
 import { SITE, isLocale, type Locale } from "@/lib/seo/site";
-import { JsonLd } from "@/lib/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo/schema";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { DRS_DEVICE_ITEMS, DRS_MODULE_ITEMS } from "@/lib/content/drs";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
-
   return buildMetadata({
     locale,
     pathname: "/platforms/prolupus-drs",
-    title: "Prolupus DRS Platform | Evidence-Grade Recording",
+    title: "PROLUPUS DRS | Distributed Radio Recording Platform",
     description:
-      "Distributed, active-active recording infrastructure with protocol-independent timestamping, per-record SHA-256 integrity, and authorized verification.",
+      "Evidence-grade distributed radio recording platform with protocol-independent timestamping and per-record cryptographic integrity.",
   });
 }
 
-export default function DRSPlatformPage({ params }: { params: { locale: string } }) {
+export default function ProlupusDrs({ params }: { params: { locale: string } }) {
   const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
 
   return (
     <div className="space-y-14">
-      <JsonLd data={breadcrumbJsonLd(locale, [
-        { name: "Home", path: "/" },
-        { name: "Platforms", path: "/platforms" },
-        { name: "Prolupus DRS Platform", path: "/platforms/prolupus-drs" },
-      ])} />
-
-      <header className="space-y-4">
-        <h1 className="text-3xl font-bold">Prolupus DRS Platform</h1>
-        <p className="text-gray-700 max-w-4xl">
-          Evidence-grade radio recording infrastructure engineered for distributed continuity,
-          protocol-independent timestamping, and cryptographic integrity.
+      <header className="space-y-4 max-w-3xl">
+        <div className="text-xs text-gray-500">Platform</div>
+        <h1 className="text-3xl font-bold">PROLUPUS DRS</h1>
+        <p className="text-gray-600">
+          Distributed radio recording platform engineered for protocol-independent timestamping,
+          per-record SHA-256 integrity and controlled verification workflows.
         </p>
       </header>
 
       <section className="grid md:grid-cols-3 gap-8">
-        <div className="border p-6">
-          <h2 className="font-semibold">Distributed Integrity</h2>
-          <p className="text-sm text-gray-600 mt-2">
-            Active-active parallel write, cluster-level redundancy, and post-export verification.
-          </p>
-          <a className="underline underline-offset-4 text-sm mt-4 inline-block" href={`/${locale}/engineering/distributed-integrity`}>
-            Read Architecture
-          </a>
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Time Sync</div>
+          <div className="text-lg font-semibold mt-1">GPS / NTP / PTP</div>
+          <div className="text-sm text-gray-600 mt-2">≤13 ms drift tolerance</div>
         </div>
-
-        <div className="border p-6">
-          <h2 className="font-semibold">Time Integrity</h2>
-          <p className="text-sm text-gray-600 mt-2">
-            GPS/NTP/PTP synchronization with ≤13 ms drift tolerance and protocol-agnostic stamping.
-          </p>
-          <a className="underline underline-offset-4 text-sm mt-4 inline-block" href={`/${locale}/engineering/time-integrity`}>
-            Time Integrity Framework
-          </a>
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Integrity</div>
+          <div className="text-lg font-semibold mt-1">SHA-256</div>
+          <div className="text-sm text-gray-600 mt-2">Per-record hash, time ordered</div>
         </div>
-
-        <div className="border p-6">
-          <h2 className="font-semibold">Controlled Verification</h2>
-          <p className="text-sm text-gray-600 mt-2">
-            Authorized REST verification endpoint for integrity checks and export validation.
-          </p>
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Verification</div>
+          <div className="text-lg font-semibold mt-1">REST</div>
+          <div className="text-sm text-gray-600 mt-2">Authorized third-party validation</div>
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Model Code Reference</h2>
-        <p className="text-gray-700">
-          Model codes act as stable technical reference anchors. Example:
-          <span className="font-semibold"> DRS108</span>.
-        </p>
-        <a
-          href={`/${locale}/platforms/prolupus-drs/models/drs108`}
-          className="underline underline-offset-4"
-        >
-          Open DRS108 reference page
-        </a>
+        <h2 className="text-xl font-semibold">Devices</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {DRS_DEVICE_ITEMS.map((m) => (
+            <a
+              key={m.slug}
+              href={`/${locale}/platforms/prolupus-drs/models/${m.slug}`}
+              className="border rounded-2xl p-6 hover:bg-gray-50"
+            >
+              <div className="text-xs text-gray-500">Model</div>
+              <div className="text-lg font-semibold mt-1">{m.code}</div>
+              <div className="text-sm text-gray-600 mt-2">{m.title}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Modules</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {DRS_MODULE_ITEMS.map((m) => (
+            <a
+              key={m.slug}
+              href={`/${locale}/platforms/prolupus-drs/models/${m.slug}`}
+              className="border rounded-2xl p-6 hover:bg-gray-50"
+            >
+              <div className="text-xs text-gray-500">Module</div>
+              <div className="text-lg font-semibold mt-1">{m.code}</div>
+              <div className="text-sm text-gray-600 mt-2">{m.title}</div>
+            </a>
+          ))}
+        </div>
       </section>
     </div>
   );

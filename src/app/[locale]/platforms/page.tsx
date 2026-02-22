@@ -1,49 +1,44 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo/metadata";
 import { SITE, isLocale, type Locale } from "@/lib/seo/site";
-import { JsonLd } from "@/lib/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo/schema";
+import { buildMetadata } from "@/lib/seo/metadata";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
-
   return buildMetadata({
     locale,
     pathname: "/platforms",
     title: "Platforms | Prolupus",
-    description: "Platform-first portfolio: recording, push-to-talk, gateways, and critical infrastructure systems.",
+    description: "Engineering platforms and product families designed for evidence-grade integrity and scalability.",
   });
 }
 
-export default function PlatformsPage({ params }: { params: { locale: string } }) {
+export default function PlatformsIndex({ params }: { params: { locale: string } }) {
   const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
 
   return (
-    <div className="space-y-12">
-      <JsonLd data={breadcrumbJsonLd(locale, [
-        { name: "Home", path: "/" },
-        { name: "Platforms", path: "/platforms" },
-      ])} />
-
-      <header className="space-y-3">
+    <div className="space-y-14">
+      <header className="space-y-3 max-w-3xl">
         <h1 className="text-3xl font-bold">Platforms</h1>
-        <p className="text-gray-700 max-w-3xl">
-          Platform-first positioning with model-code reference anchors for technical authority.
+        <p className="text-gray-600">
+          Platforms are presented as engineering references (not marketing). Model codes act as authority anchors.
         </p>
       </header>
 
-      <section className="grid md:grid-cols-2 gap-8">
-        <a className="border p-6 hover:opacity-80" href={`/${locale}/platforms/prolupus-drs`}>
-          <h2 className="text-lg font-semibold">Prolupus DRS Platform</h2>
-          <p className="text-sm text-gray-600 mt-2">
-            Distributed, evidence-grade radio recording with Time Integrity and Controlled Verification.
+      <section className="grid md:grid-cols-2 gap-10">
+        <a href={`/${locale}/platforms/prolupus-drs`} className="border rounded-2xl p-7 hover:bg-gray-50">
+          <div className="text-xs text-gray-500">Recording Platform</div>
+          <div className="text-lg font-semibold mt-1">PROLUPUS DRS</div>
+          <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+            Distributed radio recording platform with protocol-independent timestamping, per-record integrity and controlled verification.
           </p>
+          <div className="text-xs text-gray-500 mt-6">Reference anchor: DRS108</div>
         </a>
 
-        <div className="border p-6 opacity-60">
-          <h2 className="text-lg font-semibold">Plusqore Platform</h2>
-          <p className="text-sm text-gray-600 mt-2">
-            Push-to-talk operational platform (coming next in build-out).
+        <div className="border rounded-2xl p-7 opacity-70">
+          <div className="text-xs text-gray-500">Push-to-Talk Platform</div>
+          <div className="text-lg font-semibold mt-1">PLUSQORE</div>
+          <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+            Mission-critical PTT + dispatch ecosystem (build-out next).
           </p>
         </div>
       </section>

@@ -33,34 +33,101 @@ export default function HomePage({
   return (
     <div className="space-y-28">
 
-      {/* HERO */}
-      <section className="space-y-8 max-w-5xl">
-        <h1 className="text-5xl font-bold tracking-tight leading-tight">
-          Engineering distributed platforms
-          <span className="text-gray-500"> for verifiable communication.</span>
-        </h1>
+      {/* PREMIUM HERO */}
+      <section className="grid lg:grid-cols-12 gap-12 items-start">
 
-        <p className="text-xl text-gray-600 max-w-3xl">
-          Prolupus designs horizontally scalable communication and recording infrastructures
-          with protocol-independent timestamping, per-record cryptographic integrity,
-          and active-active cluster architectures.
-        </p>
+        {/* LEFT */}
+        <div className="lg:col-span-8 space-y-8">
 
-        <div className="flex gap-6 pt-4">
-          <a
-            href={`/${locale}/engineering/distributed-integrity`}
-            className="border px-6 py-3 rounded-lg text-sm hover:bg-gray-50"
-          >
-            Explore Architecture
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <span className="text-xs border rounded-full px-3 py-1 text-gray-700">
+              Evidence-Grade Infrastructure
+            </span>
+            <span className="text-xs border rounded-full px-3 py-1 text-gray-700">
+              Active-Active Parallel Write
+            </span>
+            <span className="text-xs border rounded-full px-3 py-1 text-gray-700">
+              Protocol-Independent Timestamping
+            </span>
+          </div>
 
-          <a
-            href={`/${locale}/resources`}
-            className="border px-6 py-3 rounded-lg text-sm hover:bg-gray-50"
-          >
-            Read Publications
-          </a>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+            Engineering distributed platforms
+            <span className="text-gray-500"> for verifiable communication.</span>
+          </h1>
+
+          <p className="text-lg md:text-xl text-gray-600 max-w-3xl leading-relaxed">
+            Prolupus designs horizontally scalable communication and recording infrastructures
+            with controlled verification, per-record cryptographic integrity,
+            and multi-source time synchronization (GPS / NTP / PTP).
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href={`/${locale}/engineering/distributed-integrity`}
+              className="rounded-lg border px-6 py-3 text-sm hover:bg-gray-50"
+            >
+              Explore Architecture
+            </a>
+
+            <a
+              href={`/${locale}/engineering/time-integrity`}
+              className="rounded-lg border px-6 py-3 text-sm hover:bg-gray-50"
+            >
+              Time Integrity Framework
+            </a>
+
+            <a
+              href={`/${locale}/resources`}
+              className="rounded-lg px-6 py-3 text-sm bg-gray-900 text-white hover:opacity-90"
+            >
+              Read Publications
+            </a>
+          </div>
+
         </div>
+
+        {/* RIGHT METRICS PANEL */}
+        <aside className="lg:col-span-4 border rounded-2xl p-6 space-y-6">
+
+          <div className="space-y-1">
+            <div className="text-xs text-gray-500">Operational Signals</div>
+            <div className="text-sm font-semibold">
+              Engineering Metrics (Public)
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+
+            <div className="border rounded-xl p-4">
+              <div className="text-xs text-gray-500">Drift Tolerance</div>
+              <div className="text-2xl font-semibold mt-1">≤13 ms</div>
+            </div>
+
+            <div className="border rounded-xl p-4">
+              <div className="text-xs text-gray-500">Integrity</div>
+              <div className="text-2xl font-semibold mt-1">SHA-256</div>
+            </div>
+
+            <div className="border rounded-xl p-4">
+              <div className="text-xs text-gray-500">Timestamp</div>
+              <div className="text-2xl font-semibold mt-1">GPS / NTP / PTP</div>
+            </div>
+
+            <div className="border rounded-xl p-4">
+              <div className="text-xs text-gray-500">Verification</div>
+              <div className="text-2xl font-semibold mt-1">REST</div>
+            </div>
+
+          </div>
+
+          <div className="text-xs text-gray-500 leading-relaxed">
+            Integrity artifacts (WAV + JSON/XML metadata) remain verifiable
+            post-export under role-based authorization.
+          </div>
+
+        </aside>
+
       </section>
 
       {/* ARCHITECTURE SNAPSHOT */}
@@ -71,36 +138,27 @@ export default function HomePage({
             Architecture Snapshot
           </h2>
           <p className="text-gray-600 text-sm leading-relaxed">
-            The Prolupus architecture separates capture, timestamp,
-            integrity and replication layers. Each recording is processed
-            independently and verified under controlled authorization.
+            Independent capture, hashing, timestamping and replication layers
+            ensure deterministic ordering and controlled validation.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-center text-xs text-gray-700">
 
           <div className="border rounded-xl px-6 py-5">
-            Multi-Protocol Capture<br/>
-            (SIP / P25 / TETRA / DMR)
+            Multi-Protocol Capture
           </div>
 
           <div className="text-gray-400">→</div>
 
           <div className="border rounded-xl px-6 py-5">
-            Active-Active<br/>
-            Parallel Write
+            Active-Active Parallel Write
           </div>
 
           <div className="text-gray-400">→</div>
 
           <div className="border rounded-xl px-6 py-5">
             Per-Record SHA-256 Hash
-          </div>
-
-          <div className="text-gray-400">→</div>
-
-          <div className="border rounded-xl px-6 py-5">
-            GPS / NTP / PTP Timestamp
           </div>
 
           <div className="text-gray-400">→</div>
@@ -117,36 +175,32 @@ export default function HomePage({
 
         </div>
 
-        <div className="text-xs text-gray-500 max-w-2xl leading-relaxed">
-          Integrity artifacts (WAV + JSON/XML metadata) remain verifiable
-          post-export under authorized third-party validation.
-        </div>
-
       </section>
 
-      {/* ENGINEERING PILLARS */}
-      <section className="grid md:grid-cols-3 gap-12">
-        <div>
-          <h3 className="text-lg font-semibold">Distributed Integrity</h3>
-          <p className="text-gray-600 text-sm leading-relaxed mt-3">
-            Active-active parallel write clusters with per-record hashing
-            and cluster-level redundancy.
-          </p>
-        </div>
+      {/* CORE PLATFORMS */}
+      <section className="border-t pt-16 space-y-10">
+        <h2 className="text-2xl font-semibold">Core Platforms</h2>
 
-        <div>
-          <h3 className="text-lg font-semibold">Time Integrity</h3>
-          <p className="text-gray-600 text-sm leading-relaxed mt-3">
-            Protocol-independent timestamp architecture synchronized via
-            GPS, NTP and PTP.
-          </p>
-        </div>
+        <div className="grid md:grid-cols-2 gap-10">
 
-        <div>
-          <h3 className="text-lg font-semibold">Controlled Verification</h3>
-          <p className="text-gray-600 text-sm leading-relaxed mt-3">
-            REST-based verification endpoint with post-export validation workflow.
-          </p>
+          <div className="border rounded-2xl p-7">
+            <div className="text-xs text-gray-500">Platform</div>
+            <div className="text-lg font-semibold mt-1">PROLUPUS DRS</div>
+            <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+              Distributed radio recording platform engineered for evidence-grade
+              integrity, synchronized timestamping and controlled verification workflows.
+            </p>
+          </div>
+
+          <div className="border rounded-2xl p-7">
+            <div className="text-xs text-gray-500">Platform</div>
+            <div className="text-lg font-semibold mt-1">PLUSQORE</div>
+            <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+              Mission-critical push-to-talk and dispatch ecosystem with dual
+              commercial model (perpetual licensing or hardware + SaaS).
+            </p>
+          </div>
+
         </div>
       </section>
 

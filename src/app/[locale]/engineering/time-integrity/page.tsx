@@ -1,43 +1,56 @@
+import type { Metadata } from "next";
+import { SITE, isLocale, type Locale } from "@/lib/seo/site";
+import { buildMetadata } from "@/lib/seo/metadata";
+
+export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
+  return buildMetadata({
+    locale,
+    pathname: "/engineering/time-integrity",
+    title: "Time Integrity | Prolupus Engineering",
+    description:
+      "Protocol-independent timestamping synchronized via GPS, NTP and PTP with ≤13 ms drift tolerance.",
+  });
+}
+
 export default function TimeIntegrity() {
   return (
-    <div className="space-y-16">
+    <div className="space-y-14">
+      <header className="space-y-3 max-w-3xl">
+        <div className="text-xs text-gray-500">Engineering</div>
+        <h1 className="text-3xl font-bold">Time Integrity</h1>
+        <p className="text-gray-600">
+          Timestamping must remain independent of transport protocols. Time is treated as
+          a system reference (GPS/NTP/PTP) to maintain correlation across heterogeneous inputs.
+        </p>
+      </header>
 
-      <h1 className="text-3xl font-bold">
-        Prolupus Time Integrity Framework™
-      </h1>
+      <section className="grid md:grid-cols-3 gap-8">
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Reference</div>
+          <div className="text-lg font-semibold mt-1">GPS / NTP / PTP</div>
+          <div className="text-sm text-gray-600 mt-2">External GPS antenna supported.</div>
+        </div>
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Tolerance</div>
+          <div className="text-lg font-semibold mt-1">≤13 ms drift</div>
+          <div className="text-sm text-gray-600 mt-2">Operational target under sync.</div>
+        </div>
+        <div className="border rounded-2xl p-6">
+          <div className="text-xs text-gray-500">Independence</div>
+          <div className="text-lg font-semibold mt-1">Protocol-agnostic</div>
+          <div className="text-sm text-gray-600 mt-2">SIP / P25 / TETRA / DMR / Analog.</div>
+        </div>
+      </section>
 
-      <p className="text-lg text-gray-700 max-w-4xl">
-        Multi-source synchronized timestamping with protocol-independent event
-        recording and controlled drift tolerance.
-      </p>
-
-      <section>
-        <h2 className="text-xl font-semibold">Multi-Source Synchronization</h2>
-        <ul className="list-disc ml-6 mt-4 space-y-2">
-          <li>External GPS antenna</li>
-          <li>Network-based NTP</li>
-          <li>IEEE 1588 PTP support</li>
-          <li>Fallback hierarchy</li>
-          <li>≤ 13 ms drift tolerance</li>
+      <section className="border rounded-2xl p-7 space-y-4">
+        <h2 className="text-xl font-semibold">Export & Audit</h2>
+        <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
+          <li>Exports: WAV + JSON/XML metadata.</li>
+          <li>Timestamp ordering remains verifiable post-export under authorization.</li>
+          <li>Designed to support audit-ready correlation and replay workflows.</li>
         </ul>
       </section>
-
-      <section>
-        <h2 className="text-xl font-semibold">Protocol-Agnostic Timestamp Engine</h2>
-        <p>
-          Supports SIP, P25, TETRA, DMR, GSM and Analog communication streams
-          with event-level stamping.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-xl font-semibold">Audit & Verification</h2>
-        <p>
-          Export formats include WAV, JSON and XML with post-export
-          verification support via authorized REST endpoint.
-        </p>
-      </section>
-
     </div>
   );
 }

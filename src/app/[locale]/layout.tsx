@@ -10,16 +10,12 @@ const NAV = [
   { href: "/resources", label: "Resources" },
 ];
 
-type Params = { locale: string };
-
-export async function generateMetadata({
+export function generateMetadata({
   params,
 }: {
-  params: Promise<Params>;
-}): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-
-  const locale = (isLocale(rawLocale) ? rawLocale : SITE.defaultLocale) as Locale;
+  params: { locale: string };
+}): Metadata {
+  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
 
   return buildMetadata({
     locale,
@@ -30,17 +26,14 @@ export async function generateMetadata({
   });
 }
 
-export default async function LocaleLayout({
+export default function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<Params>;
+  params: { locale: string };
 }) {
-  const { locale: rawLocale } = await params;
-
-  const locale = isLocale(rawLocale) ? rawLocale : SITE.defaultLocale;
-
+  const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
   const year = 2026;
 
   return (
