@@ -1,66 +1,69 @@
-export type ResourceType = "article" | "whitepaper" | "glossary";
+export type ResourceType = "articles" | "whitepapers" | "glossary";
 
-export type Resource = {
+export type ResourceItem = {
   type: ResourceType;
   slug: string;
   title: string;
   description: string;
-  // ISO date
-  publishedAt: string;
-  // Locale-neutral content for now (EN). Sonra locale bazlı yaparız.
-  body: string[];
-  tags?: string[];
+  body: string[];      // simple paragraph blocks
+  keywords?: string[]; // authority anchors
 };
 
-export const RESOURCES: Resource[] = [
+export const RESOURCES: ResourceItem[] = [
   {
-    type: "article",
+    type: "articles",
     slug: "protocol-independent-timestamping",
-    title: "Protocol-Independent Timestamping in Multi-Protocol Radio Networks",
+    title: "Protocol-Independent Timestamping in Multi-Protocol Recording Systems",
     description:
-      "Why timestamping must be protocol-agnostic in evidence-grade recording infrastructures, and how to engineer it.",
-    publishedAt: "2026-02-22",
-    tags: ["timestamping", "architecture", "interoperability"],
+      "Why timestamping must be independent of transport protocols (SIP, P25, TETRA, DMR, Analog) in distributed recording infrastructures.",
+    keywords: ["GPS", "NTP", "PTP", "≤13 ms drift", "Protocol-agnostic"],
     body: [
-      "In critical communication systems, timestamping is not a UI feature; it is an engineering constraint.",
-      "When multiple protocols coexist (SIP, P25, TETRA, DMR, GSM, analog), time must remain consistent across streams.",
-      "A protocol-independent timestamp engine decouples time from transport, enabling audit-ready correlation and verification workflows.",
+      "Timestamping must be engineered as a system-level property, not as a side effect of transport protocols.",
+      "In heterogeneous environments (SIP, P25, TETRA, DMR, Analog), relying on protocol-derived timestamps creates correlation inconsistencies.",
+      "A unified time reference (GPS with external antenna, NTP and PTP) allows deterministic ordering across distributed nodes.",
+      "Operational tolerance targets (e.g., ≤13 ms drift) must be defined and measured under synchronization.",
+      "Exports (WAV + JSON/XML metadata) should preserve time ordering and allow post-export verification under authorization.",
     ],
   },
+
   {
-    type: "whitepaper",
+    type: "whitepapers",
     slug: "distributed-evidence-grade-recording",
-    title: "Designing Distributed Evidence-Grade Recording Infrastructures",
+    title: "Design Principles of Distributed Evidence-Grade Recording Platforms",
     description:
-      "A framework for scalable, active-active recording clusters with controlled verification and cryptographic integrity.",
-    publishedAt: "2026-02-22",
-    tags: ["distributed", "active-active", "integrity", "verification"],
+      "Active-active parallel write, per-record SHA-256 hashing and controlled REST verification as system-level design choices.",
+    keywords: ["Active-Active", "Parallel Write", "SHA-256", "REST verification", "Cluster replication"],
     body: [
-      "Evidence-grade recording requires continuity, integrity, and verification.",
-      "Distributed architectures must address parallel write, replication validation, and post-export verification.",
-      "This paper outlines design principles and measurable benchmarks for resilient deployments.",
+      "Evidence-grade recording is defined by architectural guarantees, not UI features.",
+      "Real parallel write at cluster level ensures continuity under node-level failure.",
+      "Each recording must carry an independent cryptographic fingerprint (e.g., SHA-256) and remain time ordered.",
+      "Replication protocols should validate integrity across distributed nodes.",
+      "Controlled REST-based verification endpoints allow authorized third-party validation without exposing internal implementation details.",
     ],
   },
+
   {
     type: "glossary",
     slug: "chain-of-custody",
-    title: "Chain of Custody",
+    title: "Chain of Custody (Recording Systems)",
     description:
-      "A controlled process ensuring evidence integrity from capture through storage, export, and third-party verification.",
-    publishedAt: "2026-02-22",
-    tags: ["forensics", "integrity"],
+      "Definition of chain of custody within distributed communication and recording infrastructures.",
+    keywords: ["Integrity", "Audit", "Verification"],
     body: [
-      "Chain of custody is a traceable evidence workflow: capture → store → export → verify.",
-      "It must support tamper detection, authorized access, and repeatable verification steps.",
-      "Export formats (WAV + JSON/XML metadata) should remain verifiable post-export under controlled authorization.",
+      "Chain of custody refers to the documented and verifiable lifecycle of a recording artifact.",
+      "In distributed systems, this includes capture, hashing, timestamping, replication and export.",
+      "Cryptographic fingerprints (e.g., SHA-256) and time-ordered logs strengthen auditability.",
+      "Verification should be possible under authorized workflows without revealing sensitive implementation details.",
     ],
   },
 ];
 
-export function byType(type: ResourceType) {
+export function getResourcesByType(type: ResourceType) {
   return RESOURCES.filter((r) => r.type === type);
 }
 
-export function bySlug(type: ResourceType, slug: string) {
-  return RESOURCES.find((r) => r.type === type && r.slug === slug);
+export function getResource(type: ResourceType, slug: string) {
+  return RESOURCES.find(
+    (r) => r.type === type && r.slug === slug.toLowerCase()
+  );
 }

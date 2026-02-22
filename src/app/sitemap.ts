@@ -1,27 +1,34 @@
 import type { MetadataRoute } from "next";
 import { SITE, localeUrl } from "@/lib/seo/site";
-import { DRS_ITEMS } from "@/lib/content/drs";
+import { PLATFORMS } from "@/lib/content/platforms";
+import { RESOURCES } from "@/lib/content/resources";
 
-const BASE_PATHS = [
+const STATIC_PATHS = [
   "/",
   "/platforms",
-  "/platforms/prolupus-drs",
   "/engineering/distributed-integrity",
   "/engineering/time-integrity",
   "/commercial",
   "/resources",
-  "/resources/articles/protocol-independent-timestamping",
-  "/resources/whitepapers/distributed-evidence-grade-recording",
-  "/resources/glossary/chain-of-custody",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
-  const drsModelPaths = DRS_ITEMS.map((x) => `/platforms/prolupus-drs/models/${x.slug}`);
+  const platformPaths: string[] = [];
+  for (const p of PLATFORMS) {
+    platformPaths.push(`/platforms/${p.id}`);
+    for (const m of p.models) {
+      platformPaths.push(`/platforms/${p.id}/models/${m.slug}`);
+    }
+  }
 
-  const allPaths = [...BASE_PATHS, ...drsModelPaths];
+  const resourcePaths = RESOURCES.map(
+    (r) => `/resources/${r.type}/${r.slug}`
+  );
+
+  const allPaths = [...STATIC_PATHS, ...platformPaths, ...resourcePaths];
 
   for (const locale of SITE.locales) {
     for (const path of allPaths) {
