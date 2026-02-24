@@ -1,0 +1,51 @@
+import { SITE } from "@/lib/seo/site";
+
+export const runtime = "nodejs";
+
+async function check(url: string) {
+  try {
+    const res = await fetch(url, { method: "GET" });
+    const text = await res.text();
+    return {
+      url,
+      ok: res.ok,
+      status: res.status,
+      contentType: res.headers.get("content-type") ?? "",
+      length: text.length,
+    };
+  } catch (e: any) {
+    return {
+      url,
+      ok: false,
+      status: 0,
+      contentType: "",
+      length: 0,
+      error: e?.message ?? String(e),
+    };
+  }
+}
+
+export async function GET() {
+  const base = SITE.url.replace(/\/$/, "");
+
+  const targets = [
+    `${base}/robots.txt`,
+    `${base}/sitemap-index.xml`,
+    `${base}/sitemap-core.xml`,
+    `${base}/sitemap-authority.xml`,
+    `${base}/api/og?title=Prolupus&desc=Radio%20Recording%20Architecture`,
+  ];
+
+  const results = await Promise.all(targets.map(check));
+
+  const summary = {
+    base,
+    timestamp: new Date().toISOString(),
+    allOk: results.every((r) => r.ok),
+    results,
+  };
+
+  return new Response(JSON.stringify(summary, null, 2), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+}

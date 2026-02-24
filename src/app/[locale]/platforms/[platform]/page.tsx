@@ -4,13 +4,15 @@ import { SITE, isLocale, type Locale } from "@/lib/seo/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPlatform } from "@/lib/content/platforms";
 
-export function generateMetadata({
+type Params = { locale: string };
+export async function generateMetadata({
   params,
 }: {
-  params: { locale: string; platform: string };
-}): Metadata {
-  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
-  const p = getPlatform(params.platform);
+          params: Promise<{ locale: string; platform: string }>;
+        }): Promise<Metadata> {
+  const resolved = await Promise.resolve(params);
+  const locale = (isLocale(resolved.locale) ? resolved.locale : SITE.defaultLocale) as Locale;
+  const p = getPlatform(resolved.platform);
   if (!p) return {};
   return buildMetadata({
     locale,
@@ -20,13 +22,14 @@ export function generateMetadata({
   });
 }
 
-export default function PlatformPage({
+export default async function PlatformPage({
   params,
 }: {
-  params: { locale: string; platform: string };
-}) {
-  const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
-  const p = getPlatform(params.platform);
+          params: Promise<{ locale: string; platform: string }>;
+        }) {
+    const resolved = await params;
+  const locale = isLocale(resolved.locale) ? resolved.locale : SITE.defaultLocale;
+  const p = getPlatform(resolved.platform);
   if (!p) return notFound();
 
   return (

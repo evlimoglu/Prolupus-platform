@@ -5,8 +5,8 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Prolupus",
-    url: SITE.baseUrl,
-    logo: `${SITE.baseUrl}/logo.png`,
+    url: SITE.url,
+    logo: `${SITE.url}/logo.png`,
     sameAs: [],
     description:
       "Engineering distributed, evidence-grade communication platforms with protocol-independent timestamping and cryptographic integrity.",
@@ -18,7 +18,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Prolupus",
-    url: SITE.baseUrl,
+    url: SITE.url,
   };
 }
 
@@ -56,7 +56,7 @@ export function techArticleSchema({
     publisher: {
       "@type": "Organization",
       name: "Prolupus",
-      url: SITE.baseUrl,
+      url: SITE.url,
     },
   };
 }
@@ -73,5 +73,31 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
         text: f.answer,
       },
     })),
+  };
+}
+
+/**
+ * Basic Service schema for partner / services pages.
+ */
+export function serviceSchema({
+  name,
+  description,
+  url,
+}: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url,
+    provider: {
+      "@type": "Organization",
+      name: "Prolupus",
+      url: SITE.url,
+    },
   };
 }

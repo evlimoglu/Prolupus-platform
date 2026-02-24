@@ -257,6 +257,10 @@ export const PLATFORMS: Platform[] = [
   },
 ];
 
+export function getPlatforms() {
+  return PLATFORMS;
+}
+
 export function getPlatform(id: string) {
   return PLATFORMS.find((p) => p.id === (id as PlatformId));
 }

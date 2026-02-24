@@ -1,29 +1,18 @@
 import "./globals.css";
-import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
+import type { Metadata } from "next";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const org = organizationSchema();
-  const site = websiteSchema();
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prolupus.com.tr";
 
+export const metadata: Metadata = {
+  metadataBase: new URL(base),
+  title: "Prolupus",
+  description: "Evidence-grade communication platforms",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(site) }}
-        />
-      </head>
-      <body className="bg-white text-gray-900 font-sans">
-        {children}
-      </body>
+      <body className="min-h-screen bg-black text-white">{children}</body>
     </html>
   );
 }

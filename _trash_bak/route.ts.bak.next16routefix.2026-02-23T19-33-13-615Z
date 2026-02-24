@@ -1,0 +1,45 @@
+import { SITE, isLocale } from "@/lib/seo/site";
+
+export const dynamic = "force-static";
+
+function xmlEscape(s: string) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function toRFC822Date(d: Date) {
+  // RFC 822 / 1123 date for RSS
+  return d.toUTCString();
+}
+
+export async function GET(_request: Request, context: { params: { locale: string } }) {
+  const locale = isLocale(context.params.locale) ? context.params.locale : SITE.defaultLocale;
+
+  const base = SITE.url.replace(/\/$/, "");
+  const siteUrl = `${base}/${locale}`;
+
+  // Minimal RSS feed: keeps build green. You can later populate items from your content sources.
+  const now = new Date();
+
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<rss version="2.0">\n` +
+    `  <channel>\n` +
+    `    <title>${xmlEscape("Prolupus")}</title>\n` +
+    `    <link>${xmlEscape(siteUrl)}</link>\n` +
+    `    <description>${xmlEscape("Updates and technical notes.")}</description>\n` +
+    `    <language>${xmlEscape(locale)}</language>\n` +
+    `    <lastBuildDate>${xmlEscape(toRFC822Date(now))}</lastBuildDate>\n` +
+    `  </channel>\n` +
+    `</rss>\n`;
+
+  return new Response(xml, {
+    headers: {
+      "Content-Type": "application/rss+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    },
+  });
+}

@@ -1,0 +1,35 @@
+import { NextRequest, NextResponse } from "next/server";
+import { SITE, isLocale } from "@/lib/seo/site";
+
+function pickLocale(req: NextRequest) {
+  const header = req.headers.get("accept-language") || "";
+  // "tr-TR,tr;q=0.9,en;q=0.8" -> ["tr-TR","tr","en"]
+  const langs = header
+    .split(",")
+    .map((x) => x.trim().split(";")[0])
+    .filter(Boolean)
+    .map((x) => x.toLowerCase());
+
+  for (const l of langs) {
+    const short = l.split("-")[0];
+    if (isLocale(short)) return short;
+  }
+  return SITE.defaultLocale;
+}
+
+export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  // sadece root'u yönlendir (SEO güvenliği)
+  if (pathname === "/") {
+    const locale = pickLocale(req);
+    return NextResponse.redirect(new URL(`/${locale}`, req.url), 308);
+  }
+
+  return NextResponse.next();
+}
+
+// Sadece root için çalışsın
+export const config = {
+  matcher: ["/"],
+};

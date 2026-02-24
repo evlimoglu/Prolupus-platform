@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { SITE, isLocale, type Locale } from "@/lib/seo/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
+type Params = { locale: string };
+export async function generateMetadata({ params }: { params: Promise<{  locale: string  }> }): Promise<Metadata> {
+  const resolved = await Promise.resolve(params);
+
+  const locale = (isLocale(resolved.locale) ? resolved.locale : SITE.defaultLocale) as Locale;
   return buildMetadata({
     locale,
     pathname: "/engineering/time-integrity",
@@ -13,7 +16,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   });
 }
 
-export default function TimeIntegrity() {
+export default async function TimeIntegrity() {
   return (
     <div className="space-y-14">
       <header className="space-y-3 max-w-3xl">

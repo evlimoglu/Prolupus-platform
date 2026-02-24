@@ -1,7 +1,10 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 
-export default {
-  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+const config: Config = {
+  content: ["./src/**/*.{js,jsx,ts,tsx,md,mdx}"],
   theme: { extend: {} },
-  plugins: [],
-} satisfies Config;
+  plugins: [typography],
+};
+
+export default config;

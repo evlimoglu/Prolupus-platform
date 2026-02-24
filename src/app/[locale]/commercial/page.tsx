@@ -1,62 +1,61 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE, isLocale, type Locale } from "@/lib/seo/site";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { labels, dirClass } from "@/lib/i18n/labels";
+import RelatedLinks from "@/components/RelatedLinks";
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
+type Params = { locale: string };
+export async function generateMetadata({ params }: { params: Promise<Promise<Promise<Promise<Promise<Promise<Promise<Params>>>>>>> }): Promise<Metadata> {
+  const resolved = await Promise.resolve(params);
+  const locale = (isLocale(resolved.locale) ? resolved.locale : SITE.defaultLocale) as Locale;
+
   return buildMetadata({
     locale,
     pathname: "/commercial",
-    title: "Commercial Model | Prolupus",
-    description:
-      "Dual commercial model: perpetual licensing for terminals/modules or hardware + SaaS contracts for long-term deployments.",
+    title: "Commercial | Prolupus",
+    description: "Commercial overview: procurement, licensing posture and deployment approach.",
   });
 }
 
-export default function Commercial() {
+export default async function CommercialPage({ params }: { params: Promise<Promise<Promise<Promise<Promise<Promise<Promise<Params>>>>>>> }) {
+  const resolved = await params;
+  const locale = isLocale(resolved.locale) ? resolved.locale : SITE.defaultLocale;
+  const t = labels(locale);
+
   return (
-    <div className="space-y-14">
-      <header className="space-y-3 max-w-3xl">
-        <div className="text-xs text-gray-500">Commercial</div>
-        <h1 className="text-3xl font-bold">Dual Commercial Model</h1>
-        <p className="text-gray-600">
-          Two procurement paths support distributor-led international delivery and long-term operational contracts.
+    <div className={`space-y-10 max-w-3xl ${dirClass(locale)}`}>
+      <header className="space-y-2">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{t.commercial}</h1>
+        <p className="opacity-80">
+          Procurement alignment, licensing posture and deployment approach. For detailed offers, contact sales.
         </p>
       </header>
 
-      <section className="grid md:grid-cols-2 gap-10">
-        <div className="border rounded-2xl p-7 space-y-4">
-          <h2 className="text-lg font-semibold">All-time License (High CapEx)</h2>
-          <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
-            <li>Terminal + modules with perpetual licensing.</li>
-            <li>Preferred for strict on-prem procurement environments.</li>
-            <li>Optional support / maintenance agreements.</li>
-          </ul>
-          <div className="text-xs text-gray-500">
-            Strong fit for regulated deployments requiring fixed asset ownership.
-          </div>
-        </div>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Deployment options</h2>
+        <ul className="list-disc pl-5 space-y-2 opacity-90">
+          <li>On-prem / air-gapped deployments</li>
+          <li>Hybrid deployments (edge collectors + core indexing)</li>
+          <li>Integration support for SIP/VoIP, radio gateways and evidence workflows</li>
+        </ul>
+      </section>
 
-        <div className="border rounded-2xl p-7 space-y-4">
-          <h2 className="text-lg font-semibold">Hardware + SaaS (Long-term OpEx)</h2>
-          <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
-            <li>Hardware provided with SaaS subscription contracts.</li>
-            <li>Ideal for multi-site deployments and distributor operations.</li>
-            <li>Lifecycle upgrades and managed services enabled.</li>
-          </ul>
-          <div className="text-xs text-gray-500">
-            SaaS emphasis supports scalability, updates and long-term partnership models.
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Next steps</h2>
+        <div className="rounded-xl border border-white/10 p-4">
+          <p className="opacity-90">
+            If you need pricing or procurement-ready documentation, use the contact channel.
+          </p>
+          <div className="mt-3">
+            <Link className="underline underline-offset-4" href={`/${locale}/contact`}>
+              {t.contact}
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="border rounded-2xl p-7 space-y-4">
-        <h2 className="text-lg font-semibold">Distribution</h2>
-        <p className="text-sm text-gray-700 leading-relaxed">
-          International deliveries are designed for distributor execution, with distribution logistics supported
-          from Turkey and/or a London-centered depot strategy.
-        </p>
-      </section>
+      <RelatedLinks locale={locale} pageKey="telsiz-kayit-sistemi" />
     </div>
   );
 }

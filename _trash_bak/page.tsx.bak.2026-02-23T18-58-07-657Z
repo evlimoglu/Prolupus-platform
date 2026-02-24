@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { SITE, isLocale, type Locale } from "@/lib/seo/site";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema } from "@/lib/seo/structured-data";
+
+type Params = { locale: string };
+
+
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
+  return buildMetadata({
+    locale,
+    pathname: "/partners/saas",
+    title: "SaaS + Distributor Model | Partners | Prolupus",
+    description:
+      "How distributor operations align with hardware + SaaS contracts for long-term deployments.",
+  });
+}
+
+export default async function PartnerSaaS({ params }: { params: { locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
+  const url = `${SITE.url}/${locale}/partners/saas`;
+
+  const breadcrumb = breadcrumbSchema([
+    { name: "Partners", url: `${SITE.url}/${locale}/partners` },
+    { name: "SaaS + Distributor Model", url },
+  ]);
+
+  return (
+    <div className="space-y-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+
+      <header className="space-y-3 max-w-3xl">
+        <h1 className="text-3xl font-bold">SaaS + Distributor Model</h1>
+        <p className="text-gray-600">
+          The hardware + SaaS approach enables lifecycle management, continuous improvement and predictable operations for multi-site deployments.
+        </p>
+      </header>
+
+      <section className="grid md:grid-cols-2 gap-10">
+        <div className="border rounded-2xl p-7 space-y-4">
+          <h2 className="text-lg font-semibold">Why SaaS works for distributors</h2>
+          <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
+            <li>Long-term contracts aligned with operational delivery</li>
+            <li>Centralized updates and controlled feature rollouts</li>
+            <li>Supportable multi-region deployments</li>
+            <li>Better lifecycle planning for compliance & security</li>
+          </ul>
+        </div>
+
+        <div className="border rounded-2xl p-7 space-y-4">
+          <h2 className="text-lg font-semibold">Coexists with perpetual licensing</h2>
+          <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
+            <li>Perpetual (all-time) license for strict procurement environments</li>
+            <li>SaaS path for fast scaling and managed operations</li>
+            <li>Both models preserve authority positioning (engineering reference)</li>
+          </ul>
+          <div className="pt-2">
+            <a className="underline underline-offset-4" href={`/${locale}/commercial`}>
+              See commercial model
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

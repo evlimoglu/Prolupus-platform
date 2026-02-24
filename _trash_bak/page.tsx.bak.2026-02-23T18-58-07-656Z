@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import { SITE, isLocale, type Locale } from "@/lib/seo/site";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema, serviceSchema } from "@/lib/seo/structured-data";
+
+type Params = { locale: string };
+
+
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const locale = (isLocale(params.locale) ? params.locale : SITE.defaultLocale) as Locale;
+  return buildMetadata({
+    locale,
+    pathname: "/partners",
+    title: "Partners | International Distribution Program | Prolupus",
+    description:
+      "Distributor-led international delivery model for evidence-grade platforms. Dual commercial model: perpetual licensing or hardware + SaaS.",
+  });
+}
+
+export default async function Partners({ params }: { params: { locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
+  const url = `${SITE.url}/${locale}/partners`;
+
+  const breadcrumb = breadcrumbSchema([{ name: "Partners", url }]);
+  const service = serviceSchema({
+    name: "International Distribution Program",
+    description:
+      "Distributor-led delivery for evidence-grade communication and recording platforms with dual commercial models.",
+    url,
+  });
+
+  return (
+    <div className="space-y-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
+
+      <header className="space-y-4 max-w-3xl">
+        <div className="text-xs text-gray-500">Go-To-Market</div>
+        <h1 className="text-3xl font-bold">International Partner Program</h1>
+        <p className="text-gray-600">
+          Prolupus scales internationally through distributor-led execution while preserving engineering authority:
+          evidence-grade integrity, protocol-independent timestamping, and controlled verification.
+        </p>
+      </header>
+
+      <section className="grid md:grid-cols-3 gap-8">
+        <Card
+          title="Distributor Execution"
+          items={[
+            "Primary route: distributors outside Türkiye",
+            "Local sales in Türkiye supported",
+            "Qualification workflow for technical + compliance alignment",
+          ]}
+        />
+        <Card
+          title="Dual Commercial Model"
+          items={[
+            "All-time license (high CapEx) for terminals/modules",
+            "Hardware + SaaS contracts (long-term OpEx)",
+            "Supports multi-site deployments & lifecycle operations",
+          ]}
+        />
+        <Card
+          title="Authority-First Positioning"
+          items={[
+            "Products marketed as engineering references",
+            "Model codes act as reputation anchors (e.g., DRS108)",
+            "Public specs + controlled disclosure for sensitive details",
+          ]}
+        />
+      </section>
+
+      <section className="border rounded-2xl p-7 space-y-6">
+        <h2 className="text-xl font-semibold">Regional Targets</h2>
+        <p className="text-sm text-gray-700 leading-relaxed">
+          Priority markets: UK, Germany, France, Netherlands, Gulf countries, USA, Canada — with expansion potential into Africa.
+        </p>
+
+        <div className="flex flex-wrap gap-3">
+          <a className="border rounded-lg px-5 py-3 text-sm hover:bg-gray-50" href={`/${locale}/partners/regions`}>
+            View regions & logistics
+          </a>
+          <a className="border rounded-lg px-5 py-3 text-sm hover:bg-gray-50" href={`/${locale}/partners/saas`}>
+            SaaS + distributor model
+          </a>
+          <a className="border rounded-lg px-5 py-3 text-sm hover:bg-gray-50" href={`/${locale}/commercial`}>
+            Commercial terms
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Card({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="border rounded-2xl p-6 space-y-3">
+      <div className="text-xs text-gray-500">Program</div>
+      <div className="text-lg font-semibold">{title}</div>
+      <ul className="list-disc pl-5 text-sm text-gray-700 space-y-2">
+        {items.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}

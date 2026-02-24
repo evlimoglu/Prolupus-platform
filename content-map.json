@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-02-23T15:11:18.187Z",
+  "pages": [
+    {
+      "key": "telsiz-kayit-sistemi",
+      "type": "pillar",
+      "slug": "/telsiz-kayit-sistemi",
+      "schema": [
+        "TechArticle",
+        "Service",
+        "BreadcrumbList"
+      ],
+      "intent": "engineering authority",
+      "primary": [
+        "Prolupus radio recording system",
+        "radio voice logger",
+        "VHF UHF",
+        "IP radio recording"
+      ],
+      "h2": [
+        "Architecture",
+        "Acquisition Models",
+        "Time Synchronization",
+        "Integrity & Validation",
+        "Export Verification"
+      ],
+      "internal": [
+        "/sistem-mimarisi",
+        "/rf-entegrasyon-vhf-uhf",
+        "/cok-kanalli-kayit-mimarisi",
+        "/kayit-butunlugu-ve-veri-dogrulama",
+        "/glossary"
+      ],
+      "title": "Prolupus Radio Recording System Architecture",
+      "description": "Engineering-grade VHF/UHF and IP radio recording infrastructure with integrity validation and verification-oriented export."
+    },
+    {
+      "key": "sistem-mimarisi",
+      "type": "tech",
+      "slug": "/sistem-mimarisi",
+      "schema": [
+        "TechArticle",
+        "BreadcrumbList"
+      ],
+      "primary": [
+        "system architecture",
+        "radio voice logger",
+        "multi-channel recording",
+        "audit trail"
+      ],
+      "h2": [
+        "Layer Model",
+        "Data Flow",
+        "Failure Domains",
+        "Index & Search",
+        "Export Workflows"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi",
+        "/kayit-butunlugu-ve-veri-dogrulama",
+        "/glossary"
+      ],
+      "title": "Engineering: sistem mimarisi",
+      "description": "Deep technical documentation for radio voice logging: architecture, integration, scaling and integrity posture."
+    },
+    {
+      "key": "rf-entegrasyon-vhf-uhf",
+      "type": "tech",
+      "slug": "/rf-entegrasyon-vhf-uhf",
+      "schema": [
+        "TechArticle",
+        "BreadcrumbList"
+      ],
+      "primary": [
+        "VHF UHF RF capture",
+        "channel mapping",
+        "time synchronization"
+      ],
+      "h2": [
+        "Capture Topologies",
+        "Channel Mapping",
+        "Noise & Reliability",
+        "Time Reference",
+        "Export Constraints"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi",
+        "/sistem-mimarisi",
+        "/glossary"
+      ],
+      "title": "Engineering: rf entegrasyon vhf uhf",
+      "description": "Deep technical documentation for radio voice logging: architecture, integration, scaling and integrity posture."
+    },
+    {
+      "key": "cok-kanalli-kayit-mimarisi",
+      "type": "tech",
+      "slug": "/cok-kanalli-kayit-mimarisi",
+      "schema": [
+        "TechArticle",
+        "BreadcrumbList"
+      ],
+      "primary": [
+        "multi-channel recording",
+        "parallel write",
+        "indexing",
+        "retention"
+      ],
+      "h2": [
+        "Concurrency",
+        "Write Path Isolation",
+        "Indexing Strategy",
+        "Retention & Tiering",
+        "Resilience"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi",
+        "/sistem-mimarisi",
+        "/glossary"
+      ],
+      "title": "Engineering: cok kanalli kayit mimarisi",
+      "description": "Deep technical documentation for radio voice logging: architecture, integration, scaling and integrity posture."
+    },
+    {
+      "key": "kayit-butunlugu-ve-veri-dogrulama",
+      "type": "tech",
+      "slug": "/kayit-butunlugu-ve-veri-dogrulama",
+      "schema": [
+        "TechArticle",
+        "BreadcrumbList"
+      ],
+      "primary": [
+        "recording integrity",
+        "validation workflow",
+        "audit trail",
+        "NTP PTP"
+      ],
+      "h2": [
+        "Time Alignment",
+        "Validation Workflow",
+        "Audit Trail",
+        "Controlled Export",
+        "Governance"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi",
+        "/sistem-mimarisi",
+        "/glossary"
+      ],
+      "title": "Engineering: kayit butunlugu ve veri dogrulama",
+      "description": "Deep technical documentation for radio voice logging: architecture, integration, scaling and integrity posture."
+    },
+    {
+      "key": "sektorler/guvenlik",
+      "type": "industry-hub",
+      "slug": "/sektorler/guvenlik",
+      "schema": [
+        "CollectionPage"
+      ],
+      "primary": [
+        "security radio voice logger"
+      ],
+      "h2": [
+        "Operational Continuity",
+        "Time Sync",
+        "Audit Trail",
+        "Export Verification"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi",
+        "/glossary"
+      ],
+      "title": "Industry: guvenlik",
+      "description": "Industry-focused engineering reference: operational constraints, time sync, validation and audit trail."
+    },
+    {
+      "key": "sektorler/polis-kamu",
+      "type": "industry-hub",
+      "slug": "/sektorler/polis-kamu",
+      "schema": [
+        "CollectionPage"
+      ],
+      "primary": [
+        "police radio logging system"
+      ],
+      "h2": [
+        "Integrity",
+        "RBAC",
+        "Time Reference",
+        "Controlled Disclosure"
+      ],
+      "internal": [
+        "/kayit-butunlugu-ve-veri-dogrulama",
+        "/glossary"
+      ],
+      "title": "Industry: polis-kamu",
+      "description": "Industry-focused engineering reference: operational constraints, time sync, validation and audit trail."
+    },
+    {
+      "key": "sektorler/havalimani-lojistik",
+      "type": "industry-hub",
+      "slug": "/sektorler/havalimani-lojistik",
+      "schema": [
+        "CollectionPage"
+      ],
+      "primary": [
+        "airport logistics radio recording"
+      ],
+      "h2": [
+        "Throughput",
+        "Indexing",
+        "Retention",
+        "Time Sync"
+      ],
+      "internal": [
+        "/cok-kanalli-kayit-mimarisi",
+        "/glossary"
+      ],
+      "title": "Industry: havalimani-lojistik",
+      "description": "Industry-focused engineering reference: operational constraints, time sync, validation and audit trail."
+    },
+    {
+      "key": "sektorler/fabrika",
+      "type": "industry-hub",
+      "slug": "/sektorler/fabrika",
+      "schema": [
+        "CollectionPage"
+      ],
+      "primary": [
+        "factory radio recording RF capture IP gateway"
+      ],
+      "h2": [
+        "Integration",
+        "Channel Mapping",
+        "Time Sync",
+        "Validation"
+      ],
+      "internal": [
+        "/rf-entegrasyon-vhf-uhf",
+        "/glossary"
+      ],
+      "title": "Industry: fabrika",
+      "description": "Industry-focused engineering reference: operational constraints, time sync, validation and audit trail."
+    },
+    {
+      "key": "glossary",
+      "type": "entity-hub",
+      "slug": "/glossary",
+      "schema": [
+        "DefinedTermSet"
+      ],
+      "primary": [
+        "VHF",
+        "UHF",
+        "RF capture",
+        "IP gateway",
+        "PTP",
+        "NTP"
+      ],
+      "h2": [
+        "Terms",
+        "Engineering Context",
+        "Related Terms"
+      ],
+      "internal": [
+        "/telsiz-kayit-sistemi"
+      ],
+      "title": "glossary",
+      "description": "Discovery endpoint."
+    },
+    {
+      "key": "rss.xml",
+      "type": "discovery",
+      "slug": "/rss.xml",
+      "schema": [
+        "RSS"
+      ],
+      "primary": [
+        "updates feed"
+      ],
+      "h2": [],
+      "internal": [],
+      "title": "rss.xml",
+      "description": "Discovery endpoint."
+    },
+    {
+      "key": "sitemap-index.xml",
+      "type": "discovery",
+      "slug": "/sitemap-index.xml",
+      "schema": [
+        "SitemapIndex"
+      ],
+      "primary": [
+        "sitemap"
+      ],
+      "h2": [],
+      "internal": [],
+      "title": "sitemap-index.xml",
+      "description": "Discovery endpoint."
+    }
+  ]
+}

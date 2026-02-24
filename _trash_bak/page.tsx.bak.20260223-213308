@@ -1,0 +1,69 @@
+import { SITE, isLocale } from "@/lib/seo/site";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import RelatedLinks from "@/components/RelatedLinks";
+import TechnicalTable from "@/components/TechnicalTable";
+import DiagramFigure from "@/components/DiagramFigure";
+import AutoGlossaryLinks from "@/components/AutoGlossaryLinks";
+import ContextTerms from "@/components/ContextTerms";
+import { technicalArticleSchema } from "@/lib/seo/technical-schema";
+import { labels, dirClass } from "@/lib/i18n/labels";
+import { pageLastModified } from "@/lib/seo/page-lastmod";
+import { getContextTerms } from "@/lib/content/context-terms";
+
+export default function Page({ params }: { params: { locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : SITE.defaultLocale;
+  const t = labels(locale);
+
+  const base = SITE.url.replace(/\/$/, "");
+  const url = `${base}/${locale}/cok-kanalli-kayit-mimarisi`;
+
+  const schema = technicalArticleSchema({
+    title: "Multi-Channel Recording Architecture",
+    description:
+      "Scaling patterns for parallel channel capture, write paths, storage scaling, and query performance in radio voice logging.",
+    url,
+    keywords: ["multi-channel recording", "parallel write", "storage scaling", "indexing", "query latency"],
+    dateModified: pageLastModified("cok-kanalli-kayit-mimarisi").toISOString().slice(0, 10),
+  });
+
+  const intro =
+    "Multi-channel voice logger scaling depends on parallel write paths, indexing strategy, retention tiering and audit trail stability. Backpressure control protects continuity under load spikes.";
+
+  const terms = getContextTerms("cok-kanalli-kayit-mimarisi", 6);
+
+  return (
+    <div className={`space-y-12 max-w-4xl ${dirClass(locale)}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      <BreadcrumbSchema items={[{ name: t.home, url: `${base}/${locale}` }, { name: "Multi-Channel Architecture", url }]} />
+
+      <header className="space-y-3">
+        <h1 className="text-4xl font-semibold tracking-tight">Multi-Channel Recording Architecture</h1>
+        <p className="opacity-80">
+          <AutoGlossaryLinks locale={locale} text={intro} maxLinksPerBlock={2} />
+        </p>
+      </header>
+
+      <TechnicalTable
+        title={t.technicalSummary}
+        rows={[
+          { key: "Concurrency model", value: "Parallel channel capture", note: "Avoid shared write contention" },
+          { key: "Write path", value: "Isolation + backpressure", note: "Continuity under spikes" },
+          { key: "Storage", value: "Retention + tiering", note: "Audit constraints alignment" },
+          { key: "Indexing", value: "Fast search by metadata", note: "Operational queries" },
+          { key: "Resilience", value: "Failure-domain separation", note: "Degraded-mode continuity" },
+        ]}
+      />
+
+      <DiagramFigure
+        title="Scaling Model"
+        caption="Parallel write paths, indexing and retention strategy."
+        alt="Multi-channel radio recording scaling model: parallel write paths, backpressure control, tiered storage retention, metadata indexing for fast search, replication and failure-domain separation."
+      />
+
+      <ContextTerms locale={locale} terms={terms} title="Key Terms (Glossary)" />
+
+      <RelatedLinks locale={locale} pageKey="cok-kanalli-kayit-mimarisi" />
+    </div>
+  );
+}

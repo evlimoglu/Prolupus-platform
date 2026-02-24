@@ -1,0 +1,80 @@
+import { SITE, type Locale } from "@/lib/seo/site";
+
+type Labels = {
+  home: string;
+  appNotes: string;
+  changelog: string;
+  benchmarks: string;
+  related: string;
+  technicalSummary: string;
+  languageDir: "ltr" | "rtl";
+  multiChannelArchitecture: string;
+};
+
+const L: Record<Locale, Labels> = {
+  tr: {
+    home: "Ana Sayfa",
+    appNotes: "Uygulama Notları",
+    changelog: "Değişiklik Kaydı",
+    benchmarks: "Benchmarklar",
+    related: "İlgili Teknik Dokümanlar",
+    technicalSummary: "Teknik Özet",
+    languageDir: "ltr",
+  },
+  en: {
+    home: "Home",
+    appNotes: "Application Notes",
+    changelog: "Changelog",
+    benchmarks: "Benchmarks",
+    related: "Related Technical Documents",
+    technicalSummary: "Technical Summary",
+    languageDir: "ltr",
+  },
+  de: {
+    home: "Startseite",
+    appNotes: "Anwendungsnotizen",
+    changelog: "Änderungsprotokoll",
+    benchmarks: "Benchmarks",
+    related: "Verwandte technische Dokumente",
+    technicalSummary: "Technische Zusammenfassung",
+    languageDir: "ltr",
+  },
+  fr: {
+    home: "Accueil",
+    appNotes: "Notes d’application",
+    changelog: "Journal des modifications",
+    benchmarks: "Benchmarks",
+    related: "Documents techniques associés",
+    technicalSummary: "Résumé technique",
+    languageDir: "ltr",
+  },
+  ru: {
+    home: "Главная",
+    appNotes: "Технические заметки",
+    changelog: "Журнал изменений",
+    benchmarks: "Бенчмарки",
+    related: "Связанные технические документы",
+    technicalSummary: "Техническое резюме",
+    languageDir: "ltr",
+  },
+  ar: {
+    home: "الرئيسية",
+    appNotes: "ملاحظات تطبيقية",
+    changelog: "سجل التغييرات",
+    benchmarks: "الاختبارات",
+    related: "مستندات تقنية ذات صلة",
+    technicalSummary: "ملخص تقني",
+    languageDir: "rtl",
+  },
+};
+
+export function labels(locale: string) {
+  const l = (SITE.locales as readonly string[]).includes(locale)
+    ? (locale as Locale)
+    : SITE.defaultLocale;
+  return L[l];
+}
+
+export function dirClass(locale: string) {
+  return labels(locale).languageDir === "rtl" ? "rtl" : "ltr";
+}

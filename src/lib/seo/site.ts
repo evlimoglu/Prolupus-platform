@@ -1,12 +1,11 @@
 export const SITE = {
   name: "Prolupus",
   legalName: "Prolupus",
-  // Prod'da bunu gerçek domain ile set et:
-  // NEXT_PUBLIC_SITE_URL=https://prolupus.com.tr
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  defaultLocale: "en",
-  locales: ["en", "tr", "de", "fr", "ru", "ar"] as const,
-  // İstersen sonra gerçek adres/telefon ekleriz (şimdilik koymuyoruz).
+  // Prod domain (env yoksa burası devreye girer)
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prolupus.com.tr",
+  // Ana dil stratejisi: TR odaklı büyüme için "tr" öneririm
+  defaultLocale: "tr",
+  locales: ["tr", "en", "de", "fr", "ru", "ar"] as const,
   contactEmail: "info@prolupus.com.tr",
 } as const;
 

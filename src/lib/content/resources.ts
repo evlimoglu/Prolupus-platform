@@ -1,6 +1,7 @@
 export type ResourceType = "articles" | "whitepapers" | "glossary";
 
 export type ResourceItem = {
+  publishedAt?: string;
   type: ResourceType;
   slug: string;
   title: string;
@@ -66,4 +67,53 @@ export function getResource(type: ResourceType, slug: string) {
   return RESOURCES.find(
     (r) => r.type === type && r.slug === slug.toLowerCase()
   );
+}
+
+/* --- 추가 whitepapers for authority cluster --- */
+RESOURCES.push(
+  {
+    type: "whitepapers",
+    slug: "time-synchronization-reference",
+    title: "Whitepaper: Time Synchronization Reference for Evidence-Grade Recording",
+    description:
+      "Protocol-independent timestamping using GPS (external antenna), NTP and PTP with ≤13 ms drift tolerance target and audit-ready ordering.",
+    keywords: ["GPS", "NTP", "PTP", "≤13 ms drift", "timestamping"],
+    body: [
+      "This whitepaper describes why timestamping must be a system reference, independent of transport protocols.",
+      "GPS (external antenna), NTP and PTP are used as time references depending on deployment constraints.",
+      "Operational drift tolerance targets (e.g., ≤13 ms) should be defined and measured under synchronization.",
+      "Artifacts remain time ordered with metadata exports (JSON/XML) to support audit planning and controlled verification.",
+    ],
+  },
+  {
+    type: "whitepapers",
+    slug: "integrity-and-controlled-verification",
+    title: "Whitepaper: Per-Record Integrity and Controlled Verification",
+    description:
+      "Per-record SHA-256 fingerprints, time-ordered integrity artifacts and authorized REST verification workflows.",
+    keywords: ["SHA-256", "per-record hash", "controlled verification", "REST", "export validation"],
+    body: [
+      "Evidence-grade systems require per-record integrity, not just file-level checks.",
+      "Each record is hashed independently (SHA-256) and ordered using synchronized timestamps.",
+      "Exports (WAV + JSON/XML metadata) remain verifiable post-export under authorized workflows.",
+      "Sensitive internal implementation details are disclosed under controlled access to reduce exploitation risk.",
+    ],
+  }
+);
+
+export type ResourceKind = "article" | "whitepaper" | "glossary";
+
+/**
+ * Find a resource item by kind + slug.
+ * Used by /resources/<type>/{slug} routes.
+ */
+export function bySlug(kind: ResourceKind, slug: string) {
+  const typeMap: Record<ResourceKind, ResourceType> = {
+    article: "articles",
+    whitepaper: "whitepapers",
+    glossary: "glossary",
+  };
+
+  const type = typeMap[kind];
+  return RESOURCES.find((r) => r.type === type && r.slug === slug);
 }
